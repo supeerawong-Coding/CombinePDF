@@ -28,7 +28,7 @@ python tests/serve.py
 
 ใช้ไฟล์ใน repository โดยตรง:
 
-1. ตรวจสอบโค้ดบนสาขาฟีเจอร์ แล้วรวมเข้า `main` และ push เมื่อได้รับอนุญาต หาก GitHub กำหนดให้ใช้ Pull Request ให้ทำตาม [AGENTS.md](AGENTS.md)
+1. เมื่อโค้ดบนสาขาฟีเจอร์ผ่านการตรวจสอบ ให้รวมเข้า `main` และ push ไปยัง `origin` โดยอัตโนมัติ เว้นแต่จะขอให้เก็บงานไว้เฉพาะในเครื่อง หาก GitHub กำหนดให้ใช้ Pull Request ให้ทำตาม [AGENTS.md](AGENTS.md)
 2. ที่ repository เปิด **Settings → Pages → Build and deployment**
 3. เลือก **Source: Deploy from a branch**, **Branch: main**, **Folder: / (root)** แล้วบันทึก
 4. รอ workflow **pages build and deployment** ของ GitHub สำเร็จ แล้วเปิดเว็บไซต์ด้านบน
