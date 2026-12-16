@@ -58,10 +58,8 @@ function refreshTheme() {
     const festive = theme !== 'default';
     if (festive) root.dataset.festival = theme;
     else delete root.dataset.festival;
-    stage.hidden = !festive;
     name.hidden = !festive;
     name.textContent = festive ? labels.get(theme) : '';
-    sound.hidden = !festive || !Audio;
     stage.replaceChildren();
   }
   refreshMusic();
@@ -103,7 +101,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let lastParticle = -Infinity;
 
 function canDecorate(event) {
-  return !stage.hidden && !reducedMotion.matches && event.pointerType === 'mouse' &&
+  return !reducedMotion.matches && event.pointerType === 'mouse' &&
     !event.target.closest?.('dialog, button, a, input, select, label, .file-list');
 }
 
@@ -143,6 +141,12 @@ reducedMotion.addEventListener('change', () => {
 
 // Original instrumental loops. Each group of four steps shares a bass note.
 const scores = {
+  default: {
+    step: .38, voice: 'triangle', sustain: .66, pulse: false,
+    melody: [76, null, 79, 74, 72, null, 74, null, 69, null, 72, 76, 74, 72, 69, null,
+      76, 79, 81, null, 79, 76, 74, null, 72, 74, 76, 74, 72, null, 67, null],
+    bass: [48, 43, 45, 41, 48, 52, 41, 43],
+  },
   'new-year': {
     step: .26, voice: 'triangle', sustain: .44, pulse: true,
     melody: [72, 76, 79, 84, 83, 79, 76, 74, 77, 81, 84, 81, 79, 76, 74, null,
@@ -221,6 +225,7 @@ function refreshMusic() {
   playing = { theme: activeTheme, channel, timer: setInterval(schedule, 50) };
 }
 
+sound.hidden = !Audio;
 sound.addEventListener('click', async () => {
   if (!musicEnabled) {
     try {

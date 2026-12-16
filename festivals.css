@@ -1,3 +1,40 @@
+body { isolation: isolate; }
+
+:root:not([data-festival]) {
+  background-color: #dcece2;
+  --festival-spark: #207f62;
+}
+
+:root:not([data-festival]) body {
+  background: url('./assets/default-background.svg') center / cover no-repeat;
+}
+
+:root:not([data-festival]) .site-header { border-color: #40705d3a; }
+:root:not([data-festival]) .hero-description { color: #45665a; }
+:root:not([data-festival]) .intro-privacy {
+  padding: 10px 13px;
+  border: 1px solid #fcfffabf;
+  border-radius: 10px;
+  background: #f7fff1c2;
+}
+
+:root:not([data-festival]) .workspace {
+  background: #f8fff3cb;
+  border-color: #ffffffde;
+  box-shadow: 0 12px 40px #234c3524;
+}
+
+:root:not([data-festival]) .workspace-header { background: #fbfff6a3; }
+:root:not([data-festival]) .summary-panel { background: #f0f7eadb; }
+:root:not([data-festival]) .empty-state { background: #fafff251; border-color: #5583693f; }
+:root:not([data-festival]) .site-footer { color: #304e43; }
+
+:root:not([data-festival]) .festival-particle {
+  border-radius: 0;
+  background: linear-gradient(137deg, #f8ffed 30%, #82c59d 31% 59%, currentColor 60%);
+  clip-path: polygon(14% 8%, 67% 13%, 92% 40%, 85% 92%, 8% 85%);
+}
+
 :root[data-festival] {
   background-color: var(--festival-sky);
   --border: color-mix(in srgb, var(--green), #fff 79%);
@@ -53,7 +90,6 @@
 }
 
 [data-festival] body {
-  isolation: isolate;
   background: linear-gradient(180deg, #08142b78, transparent 26%, transparent 80%, #10172e66),
     var(--festival-wallpaper) center / cover no-repeat;
 }
@@ -66,7 +102,7 @@
   pointer-events: none;
 }
 
-.festival-stage::before {
+[data-festival] .festival-stage::before {
   content: '';
   position: absolute;
   top: clamp(26px, 4.3vh, 44px);
@@ -173,8 +209,10 @@
 [data-festival] .workspace :focus-visible,
 [data-festival] dialog :focus-visible { outline-color: var(--green); }
 
-.festival-sound { display: grid; place-items: center; padding: 0; width: 34px; height: 34px; border: 1px solid #ffffff67; border-radius: 8px; background: #0b142c42; }
+.festival-sound { display: grid; place-items: center; padding: 0; width: 34px; height: 34px; border: 1px solid #3a785c4d; border-radius: 8px; background: #f9fff18f; }
 .festival-sound .icon { width: 17px; height: 17px; }
+.site-header .festival-sound[aria-pressed='true'] { color: #fff; background: var(--green); }
+[data-festival] .site-header .festival-sound { border-color: #ffffff67; background: #0b142c42; }
 [data-festival] .site-header .festival-sound[aria-pressed='true'] { color: var(--festival-sky); background: var(--festival-light); }
 .festival-sound[aria-pressed='true'] .sound-slash { display: none; }
 .festival-dialog h2 { font-size: 22px; }
@@ -183,25 +221,30 @@
 .festival-dialog p { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 
 @media (min-width: 701px) and (max-height: 760px) {
-  .festival-stage::before { top: 20px; width: min(44vw, 390px); }
+  [data-festival] .festival-stage::before { top: 20px; width: min(44vw, 390px); }
   .festival-label { margin-top: 4px; }
 }
 
 @media (min-width: 701px) and (max-height: 480px) {
-  .festival-stage::before { top: 24px; }
+  [data-festival] .festival-stage::before { top: 24px; }
 }
 
 @media (max-width: 700px) {
+  :root:not([data-festival]) body { background-position: 45% center; }
   :root[data-festival='loy-krathong'] body { background-position: center, 38% center; }
   [data-festival] .hero-copy { max-width: 59%; }
   [data-festival] .hero h1 { font-size: clamp(19px, 5vw, 26px); }
   [data-festival] .hero .eyebrow { letter-spacing: .6px; }
-  [data-festival] nav { gap: clamp(6px, 2.4vw, 16px); }
+  .site-header nav { gap: clamp(6px, 2.4vw, 16px); }
   .festival-sound { width: 32px; }
-  .festival-stage::before { top: 53px; right: -10px; width: clamp(168px, 55vw, 350px); }
+  [data-festival] .festival-stage::before { top: 53px; right: -10px; width: clamp(168px, 55vw, 350px); }
   .festival-label { margin-top: 5px; font-size: 9px; }
 }
 
 @media (max-width: 700px) and (max-height: 700px) {
-  .festival-stage::before { top: 44px; }
+  [data-festival] .festival-stage::before { top: 44px; }
+}
+
+@media (max-width: 355px) {
+  :root:not([data-festival]) body { background-position: 37% center; }
 }
