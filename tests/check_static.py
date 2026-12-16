@@ -14,14 +14,15 @@ class Assets(HTMLParser):
     def __init__(self):
         super().__init__()
         self.references = []
-        self.stylesheets = 0
+        self.stylesheets = []
         self.scripts = []
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         if tag == "link" and attrs.get("rel") in {"stylesheet", "icon"}:
             self.references.append(attrs["href"])
-            self.stylesheets += attrs.get("rel") == "stylesheet"
+            if attrs.get("rel") == "stylesheet":
+                self.stylesheets.append(attrs["href"])
         if tag == "script" and "src" in attrs:
             assert attrs.get("type") != "module", "Production scripts must run directly in a browser"
             assert "defer" in attrs, "Scripts must preserve ordered execution after HTML parsing"
@@ -45,12 +46,14 @@ def check():
     for reference in assets.references:
         local_asset(reference)
     assert "pdf-lib-1.17.1.min.js" in assets.scripts[0], "Load the PDF library before application code"
-    css = (ROOT / "styles.css").read_text(encoding="utf-8")
-    assert "@import" not in css, "CSS must not depend on package resolution"
-    for reference in re.findall(r"url\(['\"]?([^)'\"]+)", css):
-        local_asset(reference)
-    javascript = (ROOT / "script.js").read_text(encoding="utf-8")
-    assert not re.search(r"^\s*(?:import|export)\s", javascript, re.MULTILINE), "Unbuilt module import/export in script.js"
+    for stylesheet in assets.stylesheets:
+        css = local_asset(stylesheet).read_text(encoding="utf-8")
+        assert "@import" not in css, "CSS must not depend on package resolution"
+        for reference in re.findall(r"url\(['\"]?([^)'\"]+)", css):
+            local_asset(reference)
+    for script in assets.scripts[1:]:
+        javascript = local_asset(script).read_text(encoding="utf-8")
+        assert not re.search(r"^\s*(?:import|export)\s", javascript, re.MULTILINE), f"Unbuilt module import/export in {script}"
     assert (ROOT / ".nojekyll").is_file()
     assert (ROOT / "THIRD_PARTY_NOTICES.txt").is_file()
     vendor = ROOT / "assets/vendor/pdf-lib-1.17.1.min.js"

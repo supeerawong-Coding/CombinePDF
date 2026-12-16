@@ -1,0 +1,114 @@
+:root[data-festival] {
+  background-color: var(--festival-paper);
+}
+
+:root[data-festival='new-year'] {
+  --green: #594098;
+  --green-dark: #402d78;
+  --festival-paper: #f6f2ff;
+  --festival-tint: #f4effd;
+  --festival-sky: #292052;
+  --festival-spark: #d7acff;
+  --festival-image: url('./assets/festivals/new-year.svg');
+}
+
+:root[data-festival='songkran'] {
+  --green: #08647d;
+  --green-dark: #084a60;
+  --festival-paper: #edf9fa;
+  --festival-tint: #edf7f9;
+  --festival-sky: #124e67;
+  --festival-spark: #90efff;
+  --festival-image: url('./assets/festivals/songkran.svg');
+}
+
+:root[data-festival='candle'] {
+  --green: #8a4b1c;
+  --green-dark: #673712;
+  --festival-paper: #fcf6e9;
+  --festival-tint: #fbf4e7;
+  --festival-sky: #632c29;
+  --festival-spark: #ffd68d;
+  --festival-image: url('./assets/festivals/candle.svg');
+}
+
+:root[data-festival='loy-krathong'] {
+  --green: #344d8c;
+  --green-dark: #25376b;
+  --festival-paper: #f0f4ff;
+  --festival-tint: #eef3fc;
+  --festival-sky: #192c57;
+  --festival-spark: #ffda9e;
+  --festival-image: url('./assets/festivals/loy-krathong.svg');
+}
+
+[data-festival] :focus-visible { outline-color: var(--green); }
+[data-festival] .summary-panel, [data-festival] .drop-zone { background-color: var(--festival-tint); }
+[data-festival] .drop-zone:is(:hover, .dragover):enabled { background-color: var(--festival-paper); border-color: var(--green); }
+[data-festival] .highlight::after { background: var(--green); opacity: .25; }
+[data-festival] .intro-privacy { display: none; }
+
+.festival-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 clamp(224px, 29vw, 355px);
+  align-items: center;
+  min-width: 0;
+  height: 78px;
+  overflow: hidden;
+  border-radius: 12px;
+  isolation: isolate;
+  background: var(--festival-sky);
+  color: #fff;
+}
+
+.festival-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--festival-sky) 23%, transparent 59%), var(--festival-image) right center / auto 100% no-repeat;
+}
+
+.festival-caption { display: grid; gap: 3px; padding-inline: 16px; }
+.festival-caption span { font-size: 10px; opacity: .9; }
+.festival-caption strong { font-size: 18px; line-height: 1.25; font-weight: 750; }
+.festival-spark { position: absolute; width: 7px; height: 7px; border: 1px solid var(--festival-spark); border-radius: 50%; pointer-events: none; }
+
+.festival-sound { display: grid; place-items: center; padding: 0; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px; }
+.festival-sound .icon { width: 17px; height: 17px; }
+.festival-sound[aria-pressed='true'] { color: var(--green); background: var(--festival-tint); }
+.festival-sound[aria-pressed='true'] .sound-slash { display: none; }
+.festival-dialog h2 { font-size: 22px; }
+.festival-dialog label { display: block; margin-top: 20px; font-size: 13px; font-weight: 650; }
+.festival-dialog select { width: 100%; margin-top: 6px; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: white; color: inherit; font: inherit; }
+.festival-dialog p { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+
+@media (min-width: 701px) and (max-height: 760px) {
+  .festival-card { height: 49px; }
+  .festival-caption strong { font-size: 15px; }
+}
+
+@media (min-width: 701px) and (max-height: 480px) {
+  [data-festival] .hero { display: contents; }
+  [data-festival] .hero-copy { display: none; }
+  .festival-card { position: fixed; top: 5px; left: 50%; transform: translateX(-50%); width: 180px; height: 34px; }
+  .festival-caption span { display: none; }
+  .festival-caption strong { font-size: 13px; }
+}
+
+@media (max-width: 700px) {
+  [data-festival] .hero { gap: 8px; }
+  [data-festival] .hero h1 { font-size: clamp(19px, 5vw, 26px); }
+  [data-festival] .hero .eyebrow { letter-spacing: .6px; }
+  [data-festival] nav { gap: clamp(6px, 2.4vw, 16px); }
+  .festival-sound { width: 32px; }
+  .festival-card { flex-basis: clamp(100px, 34vw, 222px); height: 60px; }
+  .festival-art { background: linear-gradient(0deg, var(--festival-sky), transparent 72%), var(--festival-image) 78% center / auto 100% no-repeat; }
+  .festival-caption { align-self: end; padding: 0 7px 4px; }
+  .festival-caption span { display: none; }
+  .festival-caption strong { font-size: 12px; }
+}
+
+@media (max-width: 700px) and (max-height: 700px) {
+  .festival-card { height: 44px; }
+}

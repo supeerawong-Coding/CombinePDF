@@ -2,6 +2,7 @@
 
 import io
 import os
+import re
 import tempfile
 import threading
 import unittest
@@ -202,6 +203,10 @@ class BrowserChecks:
         expect(self.page.locator("#message")).to_contain_text("สูงสุด 50 ไฟล์")
 
     def test_single_screen_and_visible_controls(self):
+        if self.mobile:
+            self.page.clock.set_fixed_time("2027-04-13T05:00:00Z")
+            self.page.reload()
+            expect(self.page.locator("#festival-card")).to_be_visible()
         source = pdf("source.pdf")
         self.add([{**source, "name": f"รายงานชื่อไฟล์ยาวสำหรับทดสอบ-{i}.pdf"} for i in range(12)])
         sizes = [(1440, 900), (1366, 768), (1280, 600), (768, 1024), (390, 844), (320, 568), (844, 390)]
@@ -249,7 +254,81 @@ class BrowserChecks:
 
 
 class DesktopTests(BrowserChecks, unittest.TestCase):
-    pass
+    def test_festival_calendar_in_thai_time(self):
+        self.page.clock.install()
+        moments = [
+            ("2026-12-23T16:59:59Z", None),
+            ("2026-12-23T17:00:00Z", "new-year"),
+            ("2027-01-02T16:59:59Z", "new-year"),
+            ("2027-01-02T17:00:00Z", None),
+            ("2027-04-05T16:59:59Z", None),
+            ("2027-04-05T17:00:00Z", "songkran"),
+            ("2027-04-16T16:59:59Z", "songkran"),
+            ("2027-04-16T17:00:00Z", None),
+            ("2027-07-12T05:00:00Z", "candle"),
+            ("2027-11-14T16:59:59Z", "loy-krathong"),
+            ("2027-11-14T17:00:00Z", None),
+            ("2028-10-25T05:00:00Z", "loy-krathong"),
+        ]
+        for moment, theme in moments:
+            with self.subTest(moment=moment):
+                self.page.clock.set_fixed_time(moment)
+                self.page.reload()
+                self.assertEqual(self.page.locator("html").get_attribute("data-festival"), theme)
+        self.page.clock.pause_at("2030-04-05T16:59:58Z")
+        self.page.clock.set_system_time("2030-04-05T16:59:58Z")
+        self.page.reload()
+        expect(self.page.locator("#festival-card")).to_be_hidden()
+        self.page.clock.run_for(2000)
+        expect(self.page.locator("html")).to_have_attribute("data-festival", "songkran")
+
+    def test_festival_menu_keeps_workspace_and_remembers_selection(self):
+        self.page.clock.set_fixed_time("2027-04-13T05:00:00Z")
+        self.page.reload()
+        self.add(pdf("keep.pdf"))
+        sequence = ("ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a")
+        dialog = self.page.locator("#festival-dialog")
+        self.page.locator("#output-name").fill("report")
+        for key in sequence:
+            self.page.keyboard.press(key)
+        expect(dialog).to_be_hidden()
+        expect(self.page.locator("#output-name")).to_have_value(re.compile(r"^(bareport|reportba)$"))
+        self.page.locator("#help-button").focus()
+        for key in sequence:
+            self.page.keyboard.press(key)
+        expect(dialog).to_be_visible()
+        expect(self.page.locator("#festival-mode")).to_be_focused()
+        self.page.locator("#festival-mode").select_option("loy-krathong")
+        expect(self.page.locator("html")).to_have_attribute("data-festival", "loy-krathong")
+        self.page.keyboard.press("Escape")
+        expect(self.page.locator("#help-button")).to_be_focused()
+        expect(self.page.locator(".file-name")).to_have_text("keep.pdf")
+        self.page.reload()
+        expect(self.page.locator("html")).to_have_attribute("data-festival", "loy-krathong")
+        for key in sequence:
+            self.page.keyboard.press(key)
+        self.page.locator("#festival-mode").select_option("auto")
+        expect(self.page.locator("html")).to_have_attribute("data-festival", "songkran")
+
+    def test_festival_music_starts_and_stops_with_user_control(self):
+        self.page.clock.set_fixed_time("2027-04-13T05:00:00Z")
+        self.page.add_init_script("""(() => {
+          window.scheduledNotes = 0;
+          const start = OscillatorNode.prototype.start;
+          OscillatorNode.prototype.start = function(...args) {
+            window.scheduledNotes++;
+            return start.apply(this, args);
+          };
+        })();""")
+        self.page.reload()
+        sound = self.page.get_by_role("button", name="เพลงประกอบเทศกาล")
+        expect(sound).to_have_attribute("aria-pressed", "false")
+        self.assertEqual(self.page.evaluate("window.scheduledNotes"), 0)
+        sound.click()
+        expect(sound).to_have_attribute("aria-pressed", "true")
+        self.assertGreater(self.page.evaluate("window.scheduledNotes"), 0)
+        sound.click()
+        expect(sound).to_have_attribute("aria-pressed", "false")
 
 
 class MobileTests(BrowserChecks, unittest.TestCase):

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 78">
+  <style>
+    .burst { transform-box: fill-box; transform-origin: center; animation: bloom 3.8s ease-out infinite }
+    .later { animation-delay: -2s }
+    .person { animation: cheer 1.8s ease-in-out infinite alternate }
+    @keyframes bloom { 0% { opacity: .25; transform: scale(.65) } 34% { opacity: 1 } 85%, 100% { opacity: .25; transform: scale(1.1) } }
+    @keyframes cheer { to { transform: translateY(-3px) } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <path fill="#292052" d="M0 0h240v78H0z"/>
+  <g class="burst" stroke="#ffd892" stroke-linecap="round" fill="none">
+    <path d="M153 9v6m0 18v6m-15-15h6m18 0h6m-26-11 4 4m14 14 4 4m-22 0 4-4m14-14 4-4"/>
+    <circle cx="153" cy="24" r="3"/>
+  </g>
+  <g class="burst later" stroke="#f3aeea" stroke-linecap="round" fill="none">
+    <path d="M206 3v6m0 15v6m-13-13h5m16 0h5m-22-10 4 4m10 11 4 4m-18 0 4-4m10-11 4-4"/>
+  </g>
+  <path d="M99 78V61h10v-7h9v24m1 0V59h13v-9h10v28m54 0V50h11v-6h9v34m2 0V57h10v-8h12v29" fill="#443062"/>
+  <path d="M111 59h3m15 6h3m4-9h3m63 1h2m6-7h2m17 14h4m-4-9h4" stroke="#d1a3ad" opacity=".85"/>
+  <path d="M100 74q62-9 140-3v7H100z" fill="#352553"/>
+  <g class="person">
+    <path d="M171 80l3-17q9-9 17 0l5 17" fill="#b798f3"/>
+    <path d="m176 64-10-8-4-8m28 16 9-8 4-8" fill="none" stroke="#eeb893" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="183" cy="52" r="8" fill="#eeb893"/>
+    <path d="M175 51q-1-8 6-9 9-1 10 8-5 0-8-5-2 4-8 6" fill="#26223f"/>
+    <path d="m178 43 5-11 7 11z" fill="#ffc677"/>
+    <circle cx="183" cy="32" r="1.5" fill="#ffedc7"/>
+    <path d="M180 53q3 4 6 0" stroke="#854751" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="m125 24 2 2-2 2-2-2zm55-15 1 3-1 3-1-3zm45 24 2 2-2 2-2-2z" fill="#bdaafa"/>
+  <path d="m142 46 3 2m69-11 4 2m-87 0-2 3" stroke="#ffd892" stroke-linecap="round"/>
+</svg>

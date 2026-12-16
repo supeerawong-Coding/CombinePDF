@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#186650" />
     <meta name="description" content="รวมไฟล์ PDF เรียงลำดับ และดาวน์โหลดได้ฟรี ประมวลผลบนอุปกรณ์ของคุณ โดยไม่อัปโหลดเอกสารขึ้นเซิร์ฟเวอร์" />
-    <meta name="application-version" content="static-20261031" />
+    <meta name="application-version" content="static-20261216" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css?v=static-20261031" />
+    <link rel="stylesheet" href="./festivals.css?v=static-20261216" />
     <title>CombinePDF — รวม PDF ให้เป็นเรื่องง่าย</title>
   </head>
   <body>
@@ -30,7 +31,12 @@
     <a class="skip-link" href="#workspace">ข้ามไปพื้นที่รวมไฟล์</a>
     <header class="site-header shell">
       <a class="brand" href="./" aria-label="CombinePDF หน้าแรก"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-pages" /></svg></span><span>Combine<span class="brand-accent">PDF</span><span class="brand-dot">.</span></span></a>
-      <nav aria-label="เมนูหลัก"><button class="nav-how" id="help-button" type="button" aria-haspopup="dialog">วิธีใช้งาน</button><a class="github-link" href="https://github.com/supeerawong-Coding/CombinePDF" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span><span class="external-arrow" aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="เมนูหลัก">
+        <button class="nav-how festival-sound" id="festival-sound" type="button" aria-label="เพลงประกอบเทศกาล" aria-pressed="false" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18c0 3-6 4-6 1s6-4 6-1Zm11-2c0 3-6 4-6 1s6-4 6-1Z"/><path class="sound-slash" d="M3 3l18 18"/></svg>
+        </button>
+        <button class="nav-how" id="help-button" type="button" aria-haspopup="dialog">วิธีใช้งาน</button><a class="github-link" href="https://github.com/supeerawong-Coding/CombinePDF" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span><span class="external-arrow" aria-hidden="true">↗</span></a>
+      </nav>
     </header>
     <main class="shell">
       <section class="hero" aria-labelledby="page-title">
@@ -40,6 +46,10 @@
           <p class="hero-description">เลือกไฟล์ จัดลำดับ แล้วดาวน์โหลด — ทุกขั้นตอนบนอุปกรณ์ของคุณ</p>
         </div>
         <div class="intro-privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><div><strong>เอกสารของคุณ อยู่กับคุณเสมอ</strong><span>ใช้งานฟรี · ไม่ต้องสมัคร · ไม่อัปโหลดไฟล์</span></div></div>
+        <div class="festival-card" id="festival-card" hidden>
+          <div class="festival-art" aria-hidden="true"></div>
+          <div class="festival-caption"><span>เทศกาลไทย</span><strong id="festival-name"></strong></div>
+        </div>
       </section>
 
       <section class="workspace" id="workspace" aria-labelledby="workspace-title" tabindex="-1">
@@ -75,9 +85,26 @@
       <section class="how-it-works" id="how-it-works" aria-labelledby="how-title"><div class="how-heading"><h2 id="how-title">สามขั้นตอน ก็เรียบร้อย</h2></div><ol class="steps"><li><span class="instruction-number">1</span><div><h3>เลือกเอกสาร</h3><p>เพิ่ม PDF ที่ต้องการรวม</p></div></li><li><span class="instruction-number">2</span><div><h3>จัดลำดับให้ลงตัว</h3><p>ใช้ปุ่มลูกศรข้างชื่อไฟล์เพื่อเปลี่ยนลำดับ</p></div></li><li><span class="instruction-number">3</span><div><h3>รวมแล้วดาวน์โหลด</h3><p>ตั้งชื่อไฟล์ กดรวม แล้วรับเอกสารในไฟล์เดียว</p></div></li></ol></section>
       <section class="faq" aria-label="คำถามที่พบบ่อย"><details><summary>ไฟล์ของฉันปลอดภัยแค่ไหน?</summary><p>เอกสารจะถูกอ่านและรวมในหน่วยความจำของเบราว์เซอร์ ไม่มีการอัปโหลดหรือบันทึกเอกสารลงในระบบของเว็บไซต์ เมื่อรีเฟรชหรือปิดหน้านี้ รายการไฟล์จะหายไป ส่วนไฟล์ที่ดาวน์โหลดจะยังอยู่บนอุปกรณ์ของคุณ</p></details><details><summary>รองรับ PDF แบบใดบ้าง?</summary><p>รองรับ PDF ทั่วไปที่ไม่เข้ารหัส สูงสุด 50 MB ต่อไฟล์ รวมไม่เกิน 200 MB และ 50 ไฟล์ ไฟล์เสียหรือไฟล์ที่เข้ารหัสจะต้องแก้ไขก่อนนำมาใช้ การรวมจะคัดลอกหน้าเอกสาร แต่ไม่ได้รับประกันการคงบุ๊กมาร์ก แบบฟอร์มเชิงโต้ตอบ หรือลายเซ็นดิจิทัล</p></details></section>
     </dialog>
+    <dialog class="help-dialog festival-dialog" id="festival-dialog" aria-labelledby="festival-title">
+      <div class="help-header">
+        <h2 id="festival-title">เลือกธีม</h2>
+        <form method="dialog"><button class="help-close" type="submit" aria-label="ปิดเมนูเลือกธีม">×</button></form>
+      </div>
+      <label for="festival-mode">ธีมของพื้นที่ทำงาน</label>
+      <select id="festival-mode" autofocus>
+        <option value="auto">อัตโนมัติตามปฏิทินไทย</option>
+        <option value="default">ธีมปกติ</option>
+        <option value="new-year">ปีใหม่</option>
+        <option value="songkran">สงกรานต์</option>
+        <option value="candle">เข้าพรรษา</option>
+        <option value="loy-krathong">ลอยกระทง</option>
+      </select>
+      <p>โหมดอัตโนมัติใช้เวลาไทย เริ่มก่อนเทศกาล 7 วัน และแสดงถึงวันถัดจากวันสิ้นสุดเทศกาล</p>
+    </dialog>
     <footer class="site-footer shell"><p>CombinePDF<span class="brand-dot">.</span><span class="footer-divider">/</span>เอกสารเป็นระเบียบ ชีวิตก็ง่ายขึ้น</p><span><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>Built for your privacy.</span></footer>
     <noscript><p class="noscript">กรุณาเปิดใช้งาน JavaScript เพื่อรวมไฟล์ PDF บนอุปกรณ์ของคุณ</p></noscript>
     <script defer src="./assets/vendor/pdf-lib-1.17.1.min.js"></script>
     <script defer src="./script.js?v=static-20261031"></script>
+    <script defer src="./festivals.js?v=static-20261216"></script>
   </body>
 </html>
