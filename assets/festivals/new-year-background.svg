@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <style>
+    .burst { transform-box: fill-box; transform-origin: center; animation: breathe 8s ease-in-out infinite alternate }
+    .late { animation-delay: -5s }
+    @keyframes breathe { to { opacity: .48; transform: scale(.88) } }
+    @media (prefers-reduced-motion: reduce) { .burst { animation: none } }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#221b49"/><stop offset=".54" stop-color="#50367b"/><stop offset="1" stop-color="#a65986"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#c285ef" stop-opacity=".62"/><stop offset="1" stop-color="#c285ef" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="151" height="127" patternUnits="userSpaceOnUse" fill="#e7c8fb">
+      <circle cx="10" cy="40" r="1.2"/><circle cx="76" cy="14" r=".8"/><circle cx="122" cy="88" r="1.4"/><circle cx="47" cy="107" r=".75"/>
+      <path d="m89 67 1.5 4.5L95 73l-4.5 1.5L89 79l-1.5-4.5L83 73l4.5-1.5Z"/>
+    </pattern>
+    <pattern id="windows" width="31" height="39" patternUnits="userSpaceOnUse">
+      <rect x="10" y="13" width="4" height="8" rx="1" fill="#efc693"/>
+    </pattern>
+    <g id="firework" fill="none" stroke="currentColor" stroke-linecap="round">
+      <circle r="12" stroke-width="2"/>
+      <circle r="77" stroke-width="3" stroke-dasharray=".1 20" opacity=".75"/>
+      <path d="M0-22v-32m0 76v32m22-54h32m-76 0h-32m70-16 22-22m-54 54-22 22m0-76 22 22m32 32 22 22" stroke-width="3"/>
+      <path d="m15-32 13-29m4 46 29-13m-29 43 29 13m-46 4 13 29m-43-29-13 29m-4-46-29 13m29-43-29-13m46-4-13-29" opacity=".6"/>
+    </g>
+    <path id="city" d="M0 751h40v-40h43v21h40v-91h35v-18h10v18h20v80h54v-30h54v-70h50v100h42v-29h36v-30h29v-44h44v-31h8v31h21v50h32v55h57v-36h41v31h27v-81h30v-37h12v37h22v55h51v-78h52v-19h20v19h25v88h38v-51h25v-22h37v36h27v-77h60v-22h14v22h34v79h44v-40h44v-83h30v-41h7v41h27v67h39v-30h54v192H0Z"/>
+  </defs>
+  <path d="M0 0h1440v900H0z" fill="url(#sky)"/>
+  <ellipse cx="1040" cy="368" rx="620" ry="430" fill="url(#glow)"/>
+  <path d="M0 0h1440v690H0z" fill="url(#stars)" opacity=".47"/>
+  <path d="M0 513q370 79 720-143t720-49M0 563q429 88 787-127t653-72" fill="none" stroke="#d5a9ec" stroke-width="1.5" opacity=".3"/>
+  <g class="burst"><use href="#firework" transform="translate(783 135) scale(1.13)" color="#eec6fb"/></g>
+  <g class="burst late"><use href="#firework" transform="translate(1320 346) scale(1.85)" color="#ffd6a1"/></g>
+  <g class="burst late"><use href="#firework" transform="translate(133 312) scale(1.3)" color="#d6c6ff"/></g>
+  <g class="burst"><use href="#firework" transform="translate(688 232) scale(.76)" color="#ffdeaf"/></g>
+  <g class="burst late"><use href="#firework" transform="translate(478 520) scale(1.3)" color="#f3b2db"/></g>
+  <use href="#city" fill="#312451"/>
+  <use href="#city" fill="url(#windows)" opacity=".58"/>
+  <path d="M0 824q254-38 499 7t555-9 386 8v70H0Z" fill="#211b42"/>
+  <path d="M0 852q254-37 500 6t540-8 400 2" fill="none" stroke="#c88bc9" opacity=".6"/>
+</svg>

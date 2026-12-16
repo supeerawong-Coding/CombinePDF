@@ -297,8 +297,15 @@ class DesktopTests(BrowserChecks, unittest.TestCase):
         for key in sequence:
             self.page.keyboard.press(key)
         expect(dialog).to_be_visible()
-        expect(self.page.locator("#festival-mode")).to_be_focused()
-        self.page.locator("#festival-mode").select_option("loy-krathong")
+        mode = self.page.locator("#festival-mode")
+        expect(mode).to_be_focused()
+        body = self.page.locator("body")
+        for theme in ("new-year", "candle", "loy-krathong"):
+            wallpaper = f"{theme}-background.svg"
+            with self.page.expect_response(f"**/assets/festivals/{wallpaper}") as response:
+                mode.select_option(theme)
+            self.assertTrue(response.value.ok)
+            expect(body).to_have_css("background-image", re.compile(wallpaper))
         expect(self.page.locator("html")).to_have_attribute("data-festival", "loy-krathong")
         self.page.keyboard.press("Escape")
         expect(self.page.locator("#help-button")).to_be_focused()
@@ -307,8 +314,11 @@ class DesktopTests(BrowserChecks, unittest.TestCase):
         expect(self.page.locator("html")).to_have_attribute("data-festival", "loy-krathong")
         for key in sequence:
             self.page.keyboard.press(key)
-        self.page.locator("#festival-mode").select_option("auto")
+        mode.select_option("default")
+        expect(body).to_have_css("background-image", re.compile(r"^radial-gradient"))
+        mode.select_option("auto")
         expect(self.page.locator("html")).to_have_attribute("data-festival", "songkran")
+        expect(body).to_have_css("background-image", re.compile(r"songkran-background\.svg"))
 
     def test_festival_music_starts_and_stops_with_user_control(self):
         self.page.clock.set_fixed_time("2027-04-13T05:00:00Z")

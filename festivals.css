@@ -1,52 +1,110 @@
 :root[data-festival] {
-  background-color: var(--festival-paper);
+  background-color: var(--festival-sky);
+  --border: color-mix(in srgb, var(--green), #fff 79%);
+  --muted: color-mix(in srgb, var(--green-dark), #26342f 35%);
 }
 
 :root[data-festival='new-year'] {
   --green: #594098;
   --green-dark: #402d78;
-  --festival-paper: #f6f2ff;
+  --festival-paper: #f2eaff;
   --festival-tint: #f4effd;
   --festival-sky: #292052;
+  --festival-light: #e7d7ff;
   --festival-spark: #d7acff;
   --festival-image: url('./assets/festivals/new-year.svg');
+  --festival-wallpaper: url('./assets/festivals/new-year-background.svg');
 }
 
 :root[data-festival='songkran'] {
   --green: #08647d;
   --green-dark: #084a60;
-  --festival-paper: #edf9fa;
+  --festival-paper: #e3f8fc;
   --festival-tint: #edf7f9;
   --festival-sky: #124e67;
+  --festival-light: #bbf7ff;
   --festival-spark: #90efff;
   --festival-image: url('./assets/festivals/songkran.svg');
+  --festival-wallpaper: url('./assets/festivals/songkran-background.svg');
 }
 
 :root[data-festival='candle'] {
   --green: #8a4b1c;
   --green-dark: #673712;
-  --festival-paper: #fcf6e9;
+  --festival-paper: #fff0d9;
   --festival-tint: #fbf4e7;
   --festival-sky: #632c29;
+  --festival-light: #ffe1ad;
   --festival-spark: #ffd68d;
   --festival-image: url('./assets/festivals/candle.svg');
+  --festival-wallpaper: url('./assets/festivals/candle-background.svg');
 }
 
 :root[data-festival='loy-krathong'] {
   --green: #344d8c;
   --green-dark: #25376b;
-  --festival-paper: #f0f4ff;
+  --festival-paper: #e8f0ff;
   --festival-tint: #eef3fc;
   --festival-sky: #192c57;
+  --festival-light: #ffe0a5;
   --festival-spark: #ffda9e;
   --festival-image: url('./assets/festivals/loy-krathong.svg');
+  --festival-wallpaper: url('./assets/festivals/loy-krathong-background.svg');
 }
 
-[data-festival] :focus-visible { outline-color: var(--green); }
-[data-festival] .summary-panel, [data-festival] .drop-zone { background-color: var(--festival-tint); }
-[data-festival] .drop-zone:is(:hover, .dragover):enabled { background-color: var(--festival-paper); border-color: var(--green); }
-[data-festival] .highlight::after { background: var(--green); opacity: .25; }
+[data-festival] body {
+  background: linear-gradient(180deg, #08142b44, transparent 36%, transparent 80%, #10172e66),
+    var(--festival-wallpaper) center / cover no-repeat;
+}
+
+[data-festival] .site-header,
+[data-festival] .hero-copy,
+[data-festival] .site-footer { color: #fff; text-shadow: 0 1px 3px #0b142c8c; }
+[data-festival] .site-header { border-color: #ffffff4d; }
+[data-festival] .skip-link:focus,
+[data-festival] .site-header :focus-visible { outline-color: var(--festival-light); }
+[data-festival] .site-header :is(.brand-accent, .brand-dot, .external-arrow, a:hover, button:hover),
+[data-festival] .site-footer :is(.brand-dot, .footer-divider),
+[data-festival] .hero :is(.eyebrow, .highlight) { color: var(--festival-light); }
+[data-festival] .hero-description { color: #fff; }
+[data-festival] .tiny-line,
+[data-festival] .highlight::after { background-color: var(--festival-light); }
+[data-festival] .highlight::after { opacity: .64; }
 [data-festival] .intro-privacy { display: none; }
+
+[data-festival] .workspace {
+  background: color-mix(in srgb, var(--festival-paper) 77%, transparent);
+  border-color: #ffffffb3;
+  box-shadow: 0 12px 38px #111b423b;
+}
+
+[data-festival] .workspace-header {
+  background: color-mix(in srgb, var(--festival-paper) 85%, transparent);
+}
+
+[data-festival] .status-dot { background: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 16%, transparent); }
+[data-festival] :is(.step-number, .upload-icon, .file-type, .count-badge) {
+  background-color: color-mix(in srgb, var(--green), var(--festival-paper) 89%);
+  border-color: var(--border);
+  color: var(--green);
+}
+[data-festival] :is(.panel-note, .local-badge, .drop-subtitle, .upload-limits, .file-order, .reorder-hint,
+  .total-label, .filename-hint, .combine-hint, .privacy-note p, .summary-details dt) { color: var(--muted); }
+[data-festival] .drop-zone {
+  background-color: #ffffff78;
+  border-color: color-mix(in srgb, var(--green) 57%, var(--festival-paper));
+}
+[data-festival] .drop-zone:is(:hover, .dragover):enabled { background-color: var(--festival-tint); border-color: var(--green); }
+[data-festival] .empty-state { background-color: #ffffff2b; border-color: #ffffff70; }
+[data-festival] .empty-state :is(p, span:not(.empty-icon)) { color: var(--muted); }
+[data-festival] .summary-panel { background-color: color-mix(in srgb, var(--festival-tint) 80%, transparent); }
+[data-festival] .summary-details, [data-festival] .filename-field, [data-festival] .choose-button { border-color: var(--border); }
+[data-festival] .combine-button:disabled {
+  color: var(--muted);
+  background: color-mix(in srgb, var(--green) 16%, var(--festival-tint));
+}
+[data-festival] .workspace :focus-visible,
+[data-festival] dialog :focus-visible { outline-color: var(--green); }
 
 .festival-card {
   position: relative;
@@ -56,6 +114,7 @@
   min-width: 0;
   height: 78px;
   overflow: hidden;
+  border: 1px solid #ffffff3b;
   border-radius: 12px;
   isolation: isolate;
   background: var(--festival-sky);
@@ -74,9 +133,9 @@
 .festival-caption strong { font-size: 18px; line-height: 1.25; font-weight: 750; }
 .festival-spark { position: absolute; width: 7px; height: 7px; border: 1px solid var(--festival-spark); border-radius: 50%; pointer-events: none; }
 
-.festival-sound { display: grid; place-items: center; padding: 0; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px; }
+.festival-sound { display: grid; place-items: center; padding: 0; width: 34px; height: 34px; border: 1px solid #ffffff67; border-radius: 8px; background: #0b142c42; }
 .festival-sound .icon { width: 17px; height: 17px; }
-.festival-sound[aria-pressed='true'] { color: var(--green); background: var(--festival-tint); }
+[data-festival] .site-header .festival-sound[aria-pressed='true'] { color: var(--festival-sky); background: var(--festival-light); }
 .festival-sound[aria-pressed='true'] .sound-slash { display: none; }
 .festival-dialog h2 { font-size: 22px; }
 .festival-dialog label { display: block; margin-top: 20px; font-size: 13px; font-weight: 650; }

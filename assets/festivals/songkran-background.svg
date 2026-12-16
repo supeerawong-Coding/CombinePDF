@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <style>
+    .ripple { animation: current 12s ease-in-out infinite alternate }
+    .spray { animation: drift 7s ease-in-out infinite alternate }
+    @keyframes current { to { transform: translate(-28px, 8px) } }
+    @keyframes drift { to { transform: translateY(-14px); opacity: .46 } }
+    @media (prefers-reduced-motion: reduce) { .ripple, .spray { animation: none } }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2=".46" y2="1">
+      <stop stop-color="#123e58"/><stop offset=".52" stop-color="#087a91"/><stop offset="1" stop-color="#73c9ba"/>
+    </linearGradient>
+    <linearGradient id="wave" x2="0" y2="1">
+      <stop stop-color="#88e2dd"/><stop offset="1" stop-color="#49adbd"/>
+    </linearGradient>
+    <pattern id="bubbles" width="193" height="145" patternUnits="userSpaceOnUse" fill="none" stroke="#c5faf5">
+      <circle cx="17" cy="44" r="4"/><circle cx="103" cy="26" r="2"/><circle cx="156" cy="108" r="7"/><circle cx="64" cy="123" r="2"/>
+    </pattern>
+    <g id="petal" fill="#fff0c4">
+      <path d="M0 0q-17-8-7-16Q4-19 0 0m0 0q9-17 17-7Q20 5 0 0m0 0q18 8 7 16Q-4 19 0 0m0 0q-9 17-17 7Q-20-5 0 0"/>
+      <circle r="3" fill="#f2ad69"/>
+    </g>
+  </defs>
+  <path d="M0 0h1440v900H0z" fill="url(#sky)"/>
+  <circle cx="1122" cy="184" r="103" fill="#ffe6ae" opacity=".14"/>
+  <circle cx="1122" cy="184" r="72" fill="#ffd88e" opacity=".53"/>
+  <path d="M0 160Q278 226 548 41M929 0q251 132 511 63" fill="none" stroke="#d7f8e9" opacity=".56" stroke-width="2"/>
+  <g opacity=".7">
+    <path d="m62 175 22 29 20-24m76-6 26 26 17-32m76-20 29 23 15-34m74-34 33 18 9-33m555-50 8 34 26-22m64 20 15 34 24-26m67 7 20 31 24-30m73-2 21 27 18-34" fill="#fbc589"/>
+    <path d="m119 180 25 28 18-29m80-14 33 22 12-31m74-25 31 20 11-34m681-52 13 34 22-25m72 18 15 31 23-30m70-2 22 29 16-30" fill="#a7e6d1"/>
+  </g>
+  <path d="M0 250h1440v600H0z" fill="url(#bubbles)" opacity=".49"/>
+  <g class="ripple">
+    <path d="M-40 503Q138 344 345 491t368 71q203-144 379-63t388-41v442H-40Z" fill="#46bac0" opacity=".39"/>
+    <path d="M-40 673Q154 491 362 638t414 19q145-118 315-45t389-71v359H-40Z" fill="url(#wave)" opacity=".66"/>
+    <path d="M-40 723Q154 541 362 688t414 19q145-118 315-45t389-71" fill="none" stroke="#d8fff0" stroke-width="4" opacity=".72"/>
+    <path d="M-40 772q210-112 427 0t387-22 351-21 355-40v211H-40Z" fill="#277f97" opacity=".65"/>
+    <path d="M-40 815q210-112 427 0t387-22 351-21 355-40" fill="none" stroke="#c1f8ed" stroke-width="2" opacity=".72"/>
+  </g>
+  <g class="spray" fill="#c6ffff" opacity=".8">
+    <path d="M109 484Q94 463 77 465q3 16 32 19Zm-32 26q-25-11-36-3 13 10 36 3Zm1248 24q18-27 38-22-8 19-38 22Zm-24-19q2-29 14-37 5 17-14 37ZM243 764q-17-32-34-30 5 19 34 30Z"/>
+    <use href="#petal" x="276" y="706"/><use href="#petal" transform="translate(588 587) scale(.7)"/>
+    <use href="#petal" transform="translate(1177 680) scale(1.16)"/><use href="#petal" transform="translate(987 802) scale(.67)"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
+  <style>
+    .water { animation: ripple 14s ease-in-out infinite alternate }
+    .float { animation: float 8s ease-in-out infinite alternate }
+    @keyframes ripple { to { transform: translateX(25px); opacity: .65 } }
+    @keyframes float { to { transform: translate(-18px,6px) } }
+    @media (prefers-reduced-motion: reduce) { .water, .float { animation: none } }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#121c45"/><stop offset=".66" stop-color="#275886"/><stop offset="1" stop-color="#193d65"/>
+    </linearGradient>
+    <linearGradient id="river" x2="0" y2="1">
+      <stop stop-color="#367b91"/><stop offset="1" stop-color="#122d56"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff0c4" stop-opacity=".61"/><stop offset="1" stop-color="#fff0c4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="177" height="151" patternUnits="userSpaceOnUse" fill="#d3e8ff">
+      <circle cx="30" cy="46" r="1.25"/><circle cx="115" cy="20" r=".9"/><circle cx="134" cy="92" r="1.55"/><circle cx="65" cy="119" r="1"/>
+    </pattern>
+    <g id="krathong">
+      <circle cy="-21" r="37" fill="url(#halo)"/>
+      <path d="M-30 0h60L17 13h-34Z" fill="#61b7aa"/>
+      <path d="m-30 0 7-11 12 7 11-15 11 15 12-7L30 0Z" fill="#f1aacc"/>
+      <path d="M0-12v-13" stroke="#fff0bc" stroke-width="4"/>
+      <path d="M0-39q13 14 0 14-13 0 0-14Z" fill="#ffda91"/>
+      <path d="M-45 22h32m26 0h32m-55 10h20" fill="none" stroke="#f2d4a9" stroke-width="1.7" stroke-linecap="round" opacity=".67"/>
+    </g>
+  </defs>
+  <path d="M0 0h1440v900H0Z" fill="url(#sky)"/>
+  <path d="M0 0h1440v568H0Z" fill="url(#stars)" opacity=".65"/>
+  <circle cx="759" cy="142" r="131" fill="url(#halo)" opacity=".65"/>
+  <circle cx="759" cy="142" r="46" fill="#ffedbe"/>
+  <path d="M775 105a39 39 0 0 0-36 68 42 42 0 0 1 36-68Z" fill="#e8cd9b" opacity=".58"/>
+  <path d="m105 232 3 10 10 3-10 3-3 10-3-10-10-3 10-3Zm766-98 3 10 10 3-10 3-3 10-3-10-10-3 10-3Zm458 123 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#f9dfab"/>
+  <path d="M0 560q171-118 377-52t404-19 408-2 251-29v171H0Z" fill="#253f65"/>
+  <path d="M0 583q247-60 463 2t479-12 498-7v334H0Z" fill="url(#river)"/>
+  <g class="water" fill="none" stroke="#a9d9d6" stroke-width="2" stroke-linecap="round" opacity=".69">
+    <path d="M46 623q168-18 324 3m65 13q123 20 298 0m108-13q158-24 362-4m64-16 138 5M17 693q183 10 315-7m137 12q131 19 299-7m84-5q148-19 333-1m90 9 169-9M27 765q167-16 280 5m71 5q189 26 365-6m138-1q234-27 413-2m-113 51q146 5 263-7M6 829q250-26 410-3t334-8"/>
+    <path d="M736 598h60m-86 17h117m-135 30h150m-191 28h226m-190 31h159m-216 31h263m-278 65h299" stroke="#ffdc9a" opacity=".77"/>
+  </g>
+  <g class="float">
+    <use href="#krathong" transform="translate(139 750) scale(1.2)"/>
+    <use href="#krathong" transform="translate(425 661) scale(.7)"/>
+    <use href="#krathong" transform="translate(694 807) scale(1.13)"/>
+    <use href="#krathong" transform="translate(1039 702) scale(.8)"/>
+    <use href="#krathong" transform="translate(1294 780) scale(1.27)"/>
+  </g>
+</svg>
