@@ -19,7 +19,7 @@ const lunarDates = {
 const root = document.documentElement;
 const dialog = document.getElementById('festival-dialog');
 const mode = document.getElementById('festival-mode');
-const card = document.getElementById('festival-card');
+const stage = document.getElementById('festival-stage');
 const name = document.getElementById('festival-name');
 const sound = document.getElementById('festival-sound');
 const labels = new Map(Array.from(mode.options, (option) => [option.value, option.textContent]));
@@ -58,10 +58,11 @@ function refreshTheme() {
     const festive = theme !== 'default';
     if (festive) root.dataset.festival = theme;
     else delete root.dataset.festival;
-    card.hidden = !festive;
+    stage.hidden = !festive;
+    name.hidden = !festive;
     name.textContent = festive ? labels.get(theme) : '';
     sound.hidden = !festive || !Audio;
-    card.querySelectorAll('.festival-spark').forEach((spark) => spark.remove());
+    stage.replaceChildren();
   }
   refreshMusic();
   clearTimeout(dateTimer);
@@ -99,25 +100,45 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('blur', () => { recentKeys.length = 0; });
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let lastSpark = -Infinity;
-card.addEventListener('pointermove', (event) => {
-  if (event.pointerType !== 'mouse' || reducedMotion.matches || event.timeStamp - lastSpark < 55) return;
-  lastSpark = event.timeStamp;
-  const bounds = card.getBoundingClientRect();
-  const spark = document.createElement('span');
-  spark.className = 'festival-spark';
-  spark.setAttribute('aria-hidden', 'true');
-  spark.style.left = `${event.clientX - bounds.left - 3}px`;
-  spark.style.top = `${event.clientY - bounds.top - 3}px`;
-  card.append(spark);
-  const animation = spark.animate([
-    { transform: 'scale(.55)', opacity: .95 },
-    { transform: 'translateY(-9px) scale(2.8)', opacity: 0 },
-  ], { duration: 430, easing: 'ease-out' });
-  animation.onfinish = () => spark.remove();
-});
+let lastParticle = -Infinity;
+
+function canDecorate(event) {
+  return !stage.hidden && !reducedMotion.matches && event.pointerType === 'mouse' &&
+    !event.target.closest?.('dialog, button, a, input, select, label, .file-list');
+}
+
+function emitParticle(x, y, driftX, driftY, size) {
+  // Keep the overlay bounded even if the mouse produces a burst of events.
+  if (stage.childElementCount >= 28) return;
+  const particle = document.createElement('span');
+  particle.className = 'festival-particle';
+  particle.style.left = `${x}px`;
+  particle.style.top = `${y}px`;
+  particle.style.setProperty('--size', `${size}px`);
+  stage.append(particle);
+  const animation = particle.animate([
+    { transform: 'scale(.55)', opacity: .86 },
+    { transform: `translate(${driftX}px, ${driftY}px) rotate(55deg) scale(1.35)`, opacity: 0 },
+  ], { duration: 760, easing: 'ease-out' });
+  animation.onfinish = () => particle.remove();
+}
+
+window.addEventListener('pointermove', (event) => {
+  if (!canDecorate(event) || event.buttons || event.timeStamp - lastParticle < 68) return;
+  lastParticle = event.timeStamp;
+  emitParticle(event.clientX, event.clientY, Math.random() * 26 - 13, -28, 9);
+}, { passive: true });
+
+window.addEventListener('pointerdown', (event) => {
+  if (!canDecorate(event) || event.button !== 0) return;
+  for (let index = 0; index < 8; index += 1) {
+    const angle = index * Math.PI / 4;
+    emitParticle(event.clientX, event.clientY, Math.cos(angle) * 54, Math.sin(angle) * 46, 12);
+  }
+}, { passive: true });
+
 reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) card.querySelectorAll('.festival-spark').forEach((spark) => spark.remove());
+  if (reducedMotion.matches) stage.replaceChildren();
 });
 
 // Original instrumental loops. Each group of four steps shares a bass note.

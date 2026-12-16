@@ -206,7 +206,7 @@ class BrowserChecks:
         if self.mobile:
             self.page.clock.set_fixed_time("2027-04-13T05:00:00Z")
             self.page.reload()
-            expect(self.page.locator("#festival-card")).to_be_visible()
+            expect(self.page.locator("#festival-stage")).to_be_visible()
         source = pdf("source.pdf")
         self.add([{**source, "name": f"รายงานชื่อไฟล์ยาวสำหรับทดสอบ-{i}.pdf"} for i in range(12)])
         sizes = [(1440, 900), (1366, 768), (1280, 600), (768, 1024), (390, 844), (320, 568), (844, 390)]
@@ -278,7 +278,7 @@ class DesktopTests(BrowserChecks, unittest.TestCase):
         self.page.clock.pause_at("2030-04-05T16:59:58Z")
         self.page.clock.set_system_time("2030-04-05T16:59:58Z")
         self.page.reload()
-        expect(self.page.locator("#festival-card")).to_be_hidden()
+        expect(self.page.locator("#festival-stage")).to_be_hidden()
         self.page.clock.run_for(2000)
         expect(self.page.locator("html")).to_have_attribute("data-festival", "songkran")
 
@@ -300,12 +300,19 @@ class DesktopTests(BrowserChecks, unittest.TestCase):
         mode = self.page.locator("#festival-mode")
         expect(mode).to_be_focused()
         body = self.page.locator("body")
+        stage = self.page.locator("#festival-stage")
         for theme in ("new-year", "candle", "loy-krathong"):
             wallpaper = f"{theme}-background.svg"
-            with self.page.expect_response(f"**/assets/festivals/{wallpaper}") as response:
+            characters = f"{theme}-characters.svg"
+            with (
+                self.page.expect_response(f"**/assets/festivals/{wallpaper}?v=2") as background_response,
+                self.page.expect_response(f"**/assets/festivals/{characters}") as character_response,
+            ):
                 mode.select_option(theme)
-            self.assertTrue(response.value.ok)
+            self.assertTrue(background_response.value.ok)
+            self.assertTrue(character_response.value.ok)
             expect(body).to_have_css("background-image", re.compile(wallpaper))
+            self.assertIn(characters, stage.evaluate("el => getComputedStyle(el, '::before').backgroundImage"))
         expect(self.page.locator("html")).to_have_attribute("data-festival", "loy-krathong")
         self.page.keyboard.press("Escape")
         expect(self.page.locator("#help-button")).to_be_focused()
@@ -316,9 +323,26 @@ class DesktopTests(BrowserChecks, unittest.TestCase):
             self.page.keyboard.press(key)
         mode.select_option("default")
         expect(body).to_have_css("background-image", re.compile(r"^radial-gradient"))
+        expect(stage).to_be_hidden()
         mode.select_option("auto")
         expect(self.page.locator("html")).to_have_attribute("data-festival", "songkran")
         expect(body).to_have_css("background-image", re.compile(r"songkran-background\.svg"))
+
+    def test_festival_background_preserves_pointer_access_and_reduced_motion(self):
+        self.page.clock.set_fixed_time("2027-04-13T05:00:00Z")
+        self.page.reload()
+        stage = self.page.locator("#festival-stage")
+        self.assertEqual(stage.bounding_box(), {"x": 0, "y": 0, **self.viewport})
+        expect(stage).to_have_css("pointer-events", "none")
+        particles = stage.locator(".festival-particle")
+        self.page.mouse.click(18, 100)
+        expect(particles.first).to_be_attached()
+        expect(particles).to_have_count(0)
+        self.page.emulate_media(reduced_motion="reduce")
+        self.page.mouse.click(35, 100)
+        expect(particles).to_have_count(0)
+        self.page.locator("#output-name").click()
+        expect(self.page.locator("#output-name")).to_be_focused()
 
     def test_festival_music_starts_and_stops_with_user_control(self):
         self.page.clock.set_fixed_time("2027-04-13T05:00:00Z")

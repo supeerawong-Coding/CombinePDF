@@ -2,9 +2,12 @@
   <style>
     .water { animation: ripple 14s ease-in-out infinite alternate }
     .float { animation: float 8s ease-in-out infinite alternate }
+    .late { animation-delay: -4s; animation-duration: 11s }
+    .moon-glow { animation: glow 9s ease-in-out infinite alternate }
     @keyframes ripple { to { transform: translateX(25px); opacity: .65 } }
     @keyframes float { to { transform: translate(-18px,6px) } }
-    @media (prefers-reduced-motion: reduce) { .water, .float { animation: none } }
+    @keyframes glow { to { opacity: .31 } }
+    @media (prefers-reduced-motion: reduce) { .water, .float, .moon-glow { animation: none } }
   </style>
   <defs>
     <linearGradient id="sky" x2="0" y2="1">
@@ -30,7 +33,7 @@
   </defs>
   <path d="M0 0h1440v900H0Z" fill="url(#sky)"/>
   <path d="M0 0h1440v568H0Z" fill="url(#stars)" opacity=".65"/>
-  <circle cx="759" cy="142" r="131" fill="url(#halo)" opacity=".65"/>
+  <circle class="moon-glow" cx="759" cy="142" r="131" fill="url(#halo)" opacity=".65"/>
   <circle cx="759" cy="142" r="46" fill="#ffedbe"/>
   <path d="M775 105a39 39 0 0 0-36 68 42 42 0 0 1 36-68Z" fill="#e8cd9b" opacity=".58"/>
   <path d="m105 232 3 10 10 3-10 3-3 10-3-10-10-3 10-3Zm766-98 3 10 10 3-10 3-3 10-3-10-10-3 10-3Zm458 123 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#f9dfab"/>
@@ -42,9 +45,12 @@
   </g>
   <g class="float">
     <use href="#krathong" transform="translate(139 750) scale(1.2)"/>
-    <use href="#krathong" transform="translate(425 661) scale(.7)"/>
     <use href="#krathong" transform="translate(694 807) scale(1.13)"/>
-    <use href="#krathong" transform="translate(1039 702) scale(.8)"/>
     <use href="#krathong" transform="translate(1294 780) scale(1.27)"/>
+  </g>
+  <g class="float late">
+    <use href="#krathong" transform="translate(425 661) scale(.7)"/>
+    <use href="#krathong" transform="translate(1039 702) scale(.8)"/>
+    <use href="#krathong" transform="translate(1120 816) scale(.64)"/>
   </g>
 </svg>

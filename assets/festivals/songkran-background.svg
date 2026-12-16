@@ -2,9 +2,11 @@
   <style>
     .ripple { animation: current 12s ease-in-out infinite alternate }
     .spray { animation: drift 7s ease-in-out infinite alternate }
+    .foam { animation: shimmer 10s ease-in-out infinite alternate }
     @keyframes current { to { transform: translate(-28px, 8px) } }
     @keyframes drift { to { transform: translateY(-14px); opacity: .46 } }
-    @media (prefers-reduced-motion: reduce) { .ripple, .spray { animation: none } }
+    @keyframes shimmer { to { transform: translate(18px, -17px); opacity: .23 } }
+    @media (prefers-reduced-motion: reduce) { .ripple, .spray, .foam { animation: none } }
   </style>
   <defs>
     <linearGradient id="sky" x2=".46" y2="1">
@@ -36,6 +38,10 @@
     <path d="M-40 723Q154 541 362 688t414 19q145-118 315-45t389-71" fill="none" stroke="#d8fff0" stroke-width="4" opacity=".72"/>
     <path d="M-40 772q210-112 427 0t387-22 351-21 355-40v211H-40Z" fill="#277f97" opacity=".65"/>
     <path d="M-40 815q210-112 427 0t387-22 351-21 355-40" fill="none" stroke="#c1f8ed" stroke-width="2" opacity=".72"/>
+  </g>
+  <g class="foam" fill="none" stroke="#c6fff4" stroke-linecap="round" opacity=".57">
+    <path d="M-24 701q160-129 302-57m-249 47q128-86 238-41M1102 707q187 5 353-111m-315 132q177-11 306-108" stroke-width="2"/>
+    <path d="M99 656q39-17 68-20m80 5 16 5m943 57 28-5m96-30 22-10" stroke-width="4"/>
   </g>
   <g class="spray" fill="#c6ffff" opacity=".8">
     <path d="M109 484Q94 463 77 465q3 16 32 19Zm-32 26q-25-11-36-3 13 10 36 3Zm1248 24q18-27 38-22-8 19-38 22Zm-24-19q2-29 14-37 5 17-14 37ZM243 764q-17-32-34-30 5 19 34 30Z"/>

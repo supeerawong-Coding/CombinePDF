@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220">
+  <style>
+    .offer { transform-origin: 176px 195px; animation: bow 4.7s ease-in-out infinite alternate }
+    .companion { transform-origin: 333px 191px; animation: bow 5.6s -2s ease-in-out infinite alternate-reverse }
+    .float { animation: float 5s ease-in-out infinite alternate }
+    .flame { transform-origin: 248px 168px; animation: glow 2.6s ease-in-out infinite alternate }
+    .ripple { animation: ripple 7s ease-in-out infinite alternate }
+    @keyframes bow { to { transform: rotate(4deg) translateY(2px) } }
+    @keyframes float { to { transform: translate(7px, 4px) } }
+    @keyframes glow { to { opacity: .56; transform: scale(.9) } }
+    @keyframes ripple { to { transform: translateX(-13px); opacity: .62 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#ffd296" stop-opacity=".78"/><stop offset="1" stop-color="#ffd296" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mist">
+      <stop stop-color="#74a9d6" stop-opacity=".68"/><stop offset="1" stop-color="#74a9d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".77" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bottom"><path d="M0 0h480v220H0z" fill="url(#fade)"/></mask>
+    <pattern id="weave" width="16" height="18" patternUnits="userSpaceOnUse">
+      <path d="m8 1 5 8-5 8-5-8Z" fill="none" stroke="#ffcb9d" opacity=".66"/>
+    </pattern>
+    <path id="skirt" d="M163 150q-12 6-39 13-24 6-38 27-4 12 21 15h96l11-17Z"/>
+  </defs>
+  <ellipse cx="265" cy="121" rx="215" ry="110" fill="url(#mist)"/>
+  <path d="M58 150q89-24 126-22m128-25q78-2 132 30" fill="none" stroke="#bad5e8" opacity=".38"/>
+  <g fill="#ffe0ad" opacity=".86">
+    <circle cx="92" cy="82" r="2.5"/><circle cx="208" cy="44" r="2"/><circle cx="304" cy="42" r="2.5"/><circle cx="381" cy="80" r="2"/>
+    <path d="m138 49 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm254 65 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+  </g>
+  <g class="ripple" fill="none" stroke="#96d2dc" opacity=".83" stroke-linecap="round">
+    <path d="M25 200h65m-38 10h101m15-8h62m40 2h39m94-12h49m-82 12h77m-201 8h68" stroke-width="2"/>
+    <path d="M179 215h46m52-2h44m-97-7h43" stroke="#ffe1a6" stroke-width="1.5"/>
+  </g>
+  <g mask="url(#bottom)">
+    <g class="offer">
+      <use href="#skirt" fill="#bd6f9c"/><use href="#skirt" fill="url(#weave)"/>
+      <path d="M149 165q12-24 15-43 3-16 28-21 20 12 17 37l-5 25q-23 19-55 2Z" fill="#dc91b4"/>
+      <path d="m170 110 13-8 13 58-12 11Z" fill="#f6bf91"/>
+      <path d="M193 123q10 21 23 27l21 10m-51-28q11 21 27 24l18 9" fill="none" stroke="#e4a582" stroke-width="9" stroke-linecap="round"/>
+      <path d="m183 94 18 4-4 17-20-6Z" fill="#d48f70"/>
+      <path d="M171 83q2-24 25-24 22 4 24 26l-4 12q-7 15-24 13-15-3-20-16Z" fill="#f1b38b"/>
+      <path d="M173 91q-16-9-7-27 9-17 32-13 22 4 23 27-12 1-19-12-10 11-25 12l-1 19Z" fill="#2b2749"/>
+      <circle cx="165" cy="63" r="12" fill="#2b2749"/>
+      <path d="M164 72q9 2 15-6" fill="none" stroke="#ffde9b" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 4"/>
+      <path d="M198 84q4 4 8 0m-8 13q5 3 10-1" fill="none" stroke="#6e414f" stroke-width="2" stroke-linecap="round"/>
+      <path d="M178 89v10m-3 0h6" stroke="#ffe0a5" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="companion">
+      <path d="M312 159q-6 15-22 26-5 13 15 13h93q9-7-4-18l-39-24Z" fill="#56649e"/>
+      <path d="M313 165q25 22 72 22m-73-11q9 11 22 16" stroke="#adc1dd" fill="none" opacity=".7"/>
+      <path d="M307 166l4-34q3-23 30-31 25 5 36 57-29 23-70 8Z" fill="#77a9bc"/>
+      <path d="m342 105 12 3-10 58-17 5Z" fill="#e5b08a"/>
+      <path d="m321 127-13 18-15-10m23-2-12 8-10-10" fill="none" stroke="#bc7d63" stroke-width="8" stroke-linecap="round"/>
+      <path d="M331 92h20v18q-9 10-22 2Z" fill="#bc7d63"/>
+      <circle cx="337" cy="84" r="23" fill="#d59a77"/>
+      <path d="M314 91q-13-17 1-31 13-11 32-7 15 5 16 19l-4 19-5-19q-21 6-32-8-2 15-9 16Z" fill="#222a48"/>
+      <path d="M321 84q4 4 7 0m5 12q5 4 11 0" fill="none" stroke="#6c404b" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g class="float">
+      <g class="flame">
+        <circle cx="248" cy="166" r="65" fill="url(#halo)"/>
+        <path d="M248 146q14 18 0 21-13-2 0-21Z" fill="#ffcd80"/>
+        <path d="M248 153q7 10 0 13-6-1 0-13Z" fill="#fff3c4"/>
+      </g>
+      <path d="M248 178v-13" stroke="#fff0bf" stroke-width="4"/>
+      <path d="M209 183h78l-16 13h-45Z" fill="#589d8f"/>
+      <path d="m209 183 9-13 14 8 16-12 16 12 14-8 9 13Z" fill="#f2a0ba"/>
+      <path d="m218 181 14 4 16-11 16 11 14-4" fill="none" stroke="#ffc6c8" stroke-width="1.5"/>
+      <path d="M226 200h44m-37 5h30" fill="none" stroke="#ffe1a0" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

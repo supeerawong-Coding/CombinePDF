@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#186650" />
     <meta name="description" content="รวมไฟล์ PDF เรียงลำดับ และดาวน์โหลดได้ฟรี ประมวลผลบนอุปกรณ์ของคุณ โดยไม่อัปโหลดเอกสารขึ้นเซิร์ฟเวอร์" />
-    <meta name="application-version" content="static-20261216-wallpapers" />
+    <meta name="application-version" content="static-20261216-festival-scenes" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="stylesheet" href="./styles.css?v=static-20261031" />
-    <link rel="stylesheet" href="./festivals.css?v=static-20261216-wallpapers" />
+    <link rel="stylesheet" href="./festivals.css?v=static-20261216-festival-scenes" />
     <title>CombinePDF — รวม PDF ให้เป็นเรื่องง่าย</title>
   </head>
   <body>
+    <div class="festival-stage" id="festival-stage" aria-hidden="true" hidden></div>
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="i-pages" viewBox="0 0 24 24"><path d="M8 3h9l4 4v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M16 3v5h5M3 5v12a1 1 0 0 0 1 1M11 12h6m-6 4h6"/></symbol>
       <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
@@ -44,12 +45,9 @@
           <p class="eyebrow"><span class="tiny-line"></span> YOUR EVERYDAY PDF WORKSPACE</p>
           <h1 id="page-title">รวม PDF ให้เป็น<span class="highlight">เรื่องเดียว.</span></h1>
           <p class="hero-description">เลือกไฟล์ จัดลำดับ แล้วดาวน์โหลด — ทุกขั้นตอนบนอุปกรณ์ของคุณ</p>
+          <p class="festival-label" id="festival-name" hidden></p>
         </div>
         <div class="intro-privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><div><strong>เอกสารของคุณ อยู่กับคุณเสมอ</strong><span>ใช้งานฟรี · ไม่ต้องสมัคร · ไม่อัปโหลดไฟล์</span></div></div>
-        <div class="festival-card" id="festival-card" hidden>
-          <div class="festival-art" aria-hidden="true"></div>
-          <div class="festival-caption"><span>เทศกาลไทย</span><strong id="festival-name"></strong></div>
-        </div>
       </section>
 
       <section class="workspace" id="workspace" aria-labelledby="workspace-title" tabindex="-1">
@@ -105,6 +103,6 @@
     <noscript><p class="noscript">กรุณาเปิดใช้งาน JavaScript เพื่อรวมไฟล์ PDF บนอุปกรณ์ของคุณ</p></noscript>
     <script defer src="./assets/vendor/pdf-lib-1.17.1.min.js"></script>
     <script defer src="./script.js?v=static-20261031"></script>
-    <script defer src="./festivals.js?v=static-20261216"></script>
+    <script defer src="./festivals.js?v=static-20261216-festival-scenes"></script>
   </body>
 </html>

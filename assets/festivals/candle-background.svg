@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900">
   <style>
     .embers { animation: lift 11s ease-in-out infinite alternate }
+    .lamp-shine { animation: flicker 4s ease-in-out infinite alternate }
+    .alternate { animation-delay: -2s }
     @keyframes lift { to { transform: translate(8px,-24px); opacity: .48 } }
-    @media (prefers-reduced-motion: reduce) { .embers { animation: none } }
+    @keyframes flicker { to { opacity: .57 } }
+    @media (prefers-reduced-motion: reduce) { .embers, .lamp-shine { animation: none } }
   </style>
   <defs>
     <linearGradient id="sky" x2="0" y2="1">
@@ -43,7 +46,11 @@
     <circle cx="1086" cy="286" r="2.7"/><circle cx="1269" cy="345" r="3.2"/><circle cx="1367" cy="241" r="2.1"/>
     <path d="m133 502 3 9 9 3-9 3-3 9-3-9-9-3 9-3Zm1158-48 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
   </g>
-  <use href="#lamp" transform="translate(107 808) scale(1.08)"/><use href="#lamp" transform="translate(278 791) scale(.72)"/>
-  <use href="#lamp" transform="translate(641 790) scale(.89)"/><use href="#lamp" transform="translate(1008 795) scale(.86)"/>
-  <use href="#lamp" transform="translate(1339 800) scale(1.07)"/>
+  <g class="lamp-shine">
+    <use href="#lamp" transform="translate(107 808) scale(1.08)"/><use href="#lamp" transform="translate(641 790) scale(.89)"/>
+    <use href="#lamp" transform="translate(1339 800) scale(1.07)"/>
+  </g>
+  <g class="lamp-shine alternate">
+    <use href="#lamp" transform="translate(278 791) scale(.72)"/><use href="#lamp" transform="translate(1008 795) scale(.86)"/>
+  </g>
 </svg>

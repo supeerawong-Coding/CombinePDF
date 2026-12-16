@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220">
+  <style>
+    .thrower { transform-origin: 170px 223px; animation: lean 3.2s ease-in-out infinite alternate }
+    .friend { transform-origin: 339px 221px; animation: lean 3.2s -1.6s ease-in-out infinite alternate-reverse }
+    .splash { transform-origin: 236px 146px; animation: scatter 3.2s ease-in-out infinite }
+    .drift { animation: drift 6s ease-in-out infinite alternate }
+    @keyframes lean { to { transform: rotate(-4deg) translateY(-3px) } }
+    @keyframes scatter { 0%, 100% { opacity: .65; transform: scale(.9) } 48% { opacity: 1; transform: scale(1.04) translateY(-4px) } }
+    @keyframes drift { to { transform: translate(11px, -9px) } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#79ece6" stop-opacity=".58"/><stop offset="1" stop-color="#79ece6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x2="1" y2=".85">
+      <stop stop-color="#e0ffff"/><stop offset=".56" stop-color="#83e9f6"/><stop offset="1" stop-color="#39aec8" stop-opacity=".27"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop offset=".64" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="bottom"><path d="M0 0h480v220H0z" fill="url(#fade)"/></mask>
+    <pattern id="flower" width="28" height="31" patternUnits="userSpaceOnUse">
+      <path d="M14 15q-11-4-5-9 5-3 5 9 4-11 9-5 3 5-9 5 11 4 5 9-5 3-5-9-4 11-9 5-3-5 9-5" fill="#ffe5a7" opacity=".78"/>
+      <circle cx="14" cy="15" r="2" fill="#fff6cd"/>
+    </pattern>
+    <path id="left-shirt" d="M119 220l6-53q4-29 43-38 36 7 45 39l13 52Z"/>
+    <path id="right-shirt" d="M289 220l12-59q9-29 37-30 38 3 45 34l13 55Z"/>
+  </defs>
+  <ellipse cx="263" cy="128" rx="215" ry="113" fill="url(#halo)"/>
+  <path d="M30 185q74-40 158-14t160-12 130-12M65 194q67-27 138-10t169-17 106-5" fill="none" stroke="#b2f6ef" stroke-width="2" opacity=".42"/>
+  <g class="drift" fill="none" stroke="#b7fff6">
+    <circle cx="79" cy="126" r="7"/><circle cx="110" cy="55" r="4"/><circle cx="279" cy="54" r="7"/><circle cx="407" cy="59" r="6"/>
+    <path d="M50 155q-14-9-21-4 2 8 21 4m376-34q10-16 23-13-2 12-23 13" fill="#d3fff0"/>
+  </g>
+  <g mask="url(#bottom)">
+    <g class="thrower">
+      <use href="#left-shirt" fill="#eb805f"/><use href="#left-shirt" fill="url(#flower)"/>
+      <path d="m137 160-23 8-21-19m106 13 25 1 20-16" fill="none" stroke="#f1a375" stroke-width="13" stroke-linecap="round"/>
+      <path d="M151 114h32v26q-16 15-32-1Z" fill="#d58b68"/>
+      <path d="M136 93q3-31 30-33 30 0 34 30l-2 19q-6 23-30 23-25-2-29-22Z" fill="#f8ba8e"/>
+      <path d="M135 106q-12-26 6-44 19-17 46-6 18 7 16 33l-3 12-6-23q-10 7-23 7l5-10q-17 13-33 12Z" fill="#223447"/>
+      <path d="M143 71q17-15 36-11" fill="none" stroke="#497184" stroke-width="3" stroke-linecap="round"/>
+      <path d="M150 101q4-6 9 0m16 0q4-6 9 0m-22 10q6 8 14 0" fill="none" stroke="#633946" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M217 143h49q-8 18-25 18-16 0-24-18Z" fill="#e3bb83"/>
+      <ellipse cx="242" cy="143" rx="24" ry="4" fill="#fff2cb"/>
+      <path d="M224 150q17 6 33 0" fill="none" stroke="#a16b54" stroke-width="2"/>
+    </g>
+    <g class="friend">
+      <use href="#right-shirt" fill="#229a9d"/><use href="#right-shirt" fill="url(#flower)" opacity=".63"/>
+      <path d="m309 151-24-18-11-24m97 50 19-26 2-21" fill="none" stroke="#b8755e" stroke-width="13" stroke-linecap="round"/>
+      <path d="M326 119h28v22q-14 15-28 0Z" fill="#b8755e"/>
+      <circle cx="339" cy="100" r="30" fill="#df9a72"/>
+      <path d="M309 103q-9-19 3-35 12-16 33-11 27 4 28 28l-4 22-9-26q-25 6-39-8-3 16-11 22Z" fill="#243044"/>
+      <path d="M359 69q3-16 16-17 18 1 16 17-1 15-20 15" fill="#243044"/>
+      <path d="M321 101q4-6 9 0m17 0q4-6 9 0m-22 9q6 12 15 0" fill="none" stroke="#603642" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M310 76q-10-6-7-11 5-5 10 4 1-10 6-9 7 4 0 12 10-4 12 1 0 7-13 6" fill="#ffebad"/>
+    </g>
+  </g>
+  <g class="splash" fill="url(#water)">
+    <path d="M236 145q13-86 61-85 38 2 57 28-39-23-62-16-30 9-56 73Zm-3-4q-9-50-38-60-21-8-42 8 24-8 40 1 18 11 40 51Zm16-2q29-46 64-39 22 5 31 23-27-14-43-12-24 4-52 28Z"/>
+    <path d="M272 79q-7-13-3-21 9 3 3 21Zm57-22q10-16 22-15 0 10-22 15Zm27 36q15-8 22-3-4 8-22 3Zm-141 12q-12-5-15-14 11-1 15 14Z"/>
+    <circle cx="299" cy="45" r="3"/><circle cx="319" cy="86" r="3"/><circle cx="360" cy="120" r="4"/>
+    <circle cx="221" cy="76" r="3"/><circle cx="261" cy="101" r="2"/><circle cx="198" cy="112" r="2.5"/>
+  </g>
+</svg>
